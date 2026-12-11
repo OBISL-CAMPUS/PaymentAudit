@@ -473,6 +473,7 @@
                 paid: totalPaid,
                 statusType,
                 effDate: rawEffDate,
+                uploadTimestamp: student.uploadTimestamp,
                 expected: totalExpected,
                 baseExpected: expectedBaseFee,
                 lateFeeAmount: requiredLateFee,
@@ -2069,6 +2070,17 @@
                                                 <div className="bg-slate-950 p-2 rounded border border-slate-800/80">
                                                     <span className="text-[9px] text-slate-500 uppercase block">Payment Info</span>
                                                     <span className="text-indigo-300 font-bold truncate block" title={intervention.paymentInfo}>{intervention.paymentInfo || 'None'}</span>
+                                                </div>
+                                                <div className="bg-slate-950 p-2 rounded border border-slate-800/80 col-span-2">
+                                                    <span className="text-[9px] text-slate-500 uppercase block">Slip Uploaded Date</span>
+                                                    <span className="text-emerald-300 font-bold">
+                                                        {(() => {
+                                                            const rawDate = intervention.uploadTimestamp || processedData.studentMap[intervention.id]?.uploadTimestamp;
+                                                            if (!rawDate) return 'Not Available';
+                                                            const parsed = new Date(rawDate);
+                                                            return !isNaN(parsed.getTime()) ? parsed.toLocaleDateString() : String(rawDate);
+                                                        })()}
+                                                    </span>
                                                 </div>
                                             </div>
                                             {intervention.notes && (
